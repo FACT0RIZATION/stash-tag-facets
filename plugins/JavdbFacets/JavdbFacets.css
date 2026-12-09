@@ -1,0 +1,568 @@
+/* JavdbFacets — facet 面板样式。颜色跟随 Stash 的明暗主题。 */
+.jf-wrap {
+  --jf-chip-bg: rgba(128, 128, 128, 0.14);
+  --jf-chip-bg-hover: rgba(128, 128, 128, 0.26);
+  --jf-chip-fg: inherit;
+  --jf-accent: #2f6feb;
+  --jf-accent-fg: #fff;
+  --jf-line: rgba(128, 128, 128, 0.22);
+  --jf-dim: rgba(128, 128, 128, 0.85);
+  margin: 0 0 12px 0;
+  padding: 10px 12px 6px 12px;
+  border: 1px solid var(--jf-line);
+  border-radius: 6px;
+  background: rgba(128, 128, 128, 0.04);
+}
+
+.jf-wrap .jf-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.jf-wrap .jf-label {
+  flex: 0 0 70px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: var(--jf-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.jf-wrap .jf-chips {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.jf-wrap .jf-chip {
+  appearance: none;
+  border: 1px solid transparent;
+  background: var(--jf-chip-bg);
+  color: var(--jf-chip-fg);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  padding: 1px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.jf-wrap .jf-chip:hover {
+  background: var(--jf-chip-bg-hover);
+}
+
+.jf-wrap .jf-chip.is-on {
+  background: var(--jf-accent);
+  color: var(--jf-accent-fg);
+  font-weight: 600;
+}
+
+.jf-wrap .jf-chip-more {
+  background: transparent;
+  border-color: var(--jf-line);
+  color: var(--jf-dim);
+}
+
+/* ---- 层级标签：父 chip + 展开按钮 + 带竖线的子级 ---- */
+.jf-wrap .jf-node {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.jf-wrap .jf-caret {
+  background: transparent;
+  border: 1px solid var(--jf-line);
+  color: var(--jf-dim);
+  border-radius: 3px;
+  font-size: 0.72rem;
+  line-height: 1;
+  padding: 0 3px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.jf-wrap .jf-caret:hover {
+  color: inherit;
+  border-color: var(--jf-accent);
+}
+
+.jf-wrap .jf-caret.is-open {
+  color: var(--jf-accent-fg);
+  background: var(--jf-accent);
+  border-color: var(--jf-accent);
+}
+
+.jf-wrap .jf-children {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1px;
+  padding-left: 8px;
+  margin-left: 4px;
+  border-left: 2px solid var(--jf-accent);
+}
+
+/* 子级 chip 弱化成文字样式，层级一眼可辨；选中时仍用强调色 */
+.jf-wrap .jf-node.jf-lv2 > .jf-chip,
+.jf-wrap .jf-node.jf-lv3 > .jf-chip {
+  background: transparent;
+  border-color: transparent;
+  color: var(--jf-dim);
+  font-size: 0.79rem;
+  padding: 1px 6px;
+}
+
+.jf-wrap .jf-node.jf-lv2 > .jf-chip:hover,
+.jf-wrap .jf-node.jf-lv3 > .jf-chip:hover {
+  background: var(--jf-chip-bg-hover);
+  color: inherit;
+}
+
+.jf-wrap .jf-node.jf-lv2 > .jf-chip.is-on,
+.jf-wrap .jf-node.jf-lv3 > .jf-chip.is-on {
+  background: var(--jf-accent);
+  color: var(--jf-accent-fg);
+}
+
+.jf-wrap .jf-node.jf-lv3 > .jf-chip {
+  font-size: 0.75rem;
+  opacity: 0.92;
+}
+
+.jf-wrap .jf-node.jf-lv3 > .jf-caret {
+  opacity: 0.85;
+}
+
+.jf-wrap .jf-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 6px 0 4px 0;
+  border-top: 1px solid var(--jf-line);
+  margin-top: 4px;
+  font-size: 0.85rem;
+}
+
+.jf-wrap .jf-count {
+  margin-right: auto;
+  color: var(--jf-dim);
+}
+
+/* 搜索框：排在左侧，跟计数同一行的起点 */
+.jf-wrap .jf-q {
+  order: -1;
+  width: 220px;
+  max-width: 46vw;
+  background: var(--jf-chip-bg);
+  color: inherit;
+  border: 1px solid var(--jf-line);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.85rem;
+}
+
+.jf-wrap .jf-q::placeholder {
+  color: var(--jf-dim);
+}
+
+.jf-wrap .jf-q:focus {
+  outline: none;
+  border-color: var(--jf-accent);
+}
+
+/* 「合集+散片 / 只看合集 / 只看散片」只在首页出现 */
+.jf-wrap .jf-kind {
+  display: none;
+  order: -1;
+  background: var(--jf-chip-bg);
+  color: inherit;
+  border: 1px solid var(--jf-line);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.85rem;
+  max-width: 40vw;
+}
+
+.jf-wrap.jf-in-home .jf-kind {
+  display: inline-block;
+}
+
+.jf-wrap .jf-kind:focus {
+  outline: none;
+  border-color: var(--jf-accent);
+}
+
+.jf-wrap .jf-sort-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jf-wrap .jf-dir {
+  background: var(--jf-chip-bg);
+  color: inherit;
+  border: 1px solid var(--jf-line);
+  border-radius: 4px;
+  padding: 0 7px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.jf-wrap .jf-dir:hover {
+  border-color: var(--jf-accent);
+  color: var(--jf-accent);
+}
+
+.jf-wrap .jf-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  margin: 0;
+  color: var(--jf-dim);
+}
+
+.jf-wrap .jf-switch input {
+  margin: 0;
+  cursor: pointer;
+}
+
+.jf-wrap .jf-sort {
+  background: var(--jf-chip-bg);
+  color: inherit;
+  border: 1px solid var(--jf-line);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 0.85rem;
+}
+
+.jf-wrap .jf-clear {
+  background: transparent;
+  color: var(--jf-dim);
+  border: 1px solid var(--jf-line);
+  border-radius: 4px;
+  padding: 1px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.jf-wrap .jf-clear:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.jf-wrap .jf-tag {
+  background: transparent;
+  color: var(--jf-dim);
+  border: 1px solid var(--jf-line);
+  border-radius: 4px;
+  padding: 1px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.jf-wrap .jf-tag:hover {
+  color: var(--jf-fg);
+  border-color: var(--jf-accent);
+}
+
+.jf-wrap .jf-tag:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.jf-wrap .jf-tagmsg {
+  color: var(--jf-dim);
+  font-size: 0.8rem;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jf-wrap .jf-tagmsg:empty {
+  display: none;
+}
+
+.jf-wrap .jf-empty {
+  padding: 10px 2px;
+  color: var(--jf-dim);
+  font-size: 0.9rem;
+}
+
+.jf-wrap .jf-err {
+  color: #e0533d;
+}
+
+/* ---- 结果墙 ---- */
+.jf-wrap .jf-results:empty {
+  display: none;
+}
+
+.jf-wrap .jf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+  gap: 12px;
+  padding: 8px 0 4px 0;
+}
+
+.jf-wrap .jf-card {
+  min-width: 0;
+}
+
+.jf-wrap .jf-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.jf-wrap .jf-thumb {
+  position: relative;
+  aspect-ratio: 800 / 538;
+  overflow: hidden;
+  border-radius: 5px;
+  background: rgba(128, 128, 128, 0.16);
+}
+
+.jf-wrap .jf-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.18s ease;
+}
+
+.jf-wrap .jf-link:hover .jf-thumb img {
+  transform: scale(1.04);
+}
+
+/* ---- 首页（合集）---- */
+.jf-home-root {
+  padding: 14px 18px 24px;
+}
+
+.jf-home-root .jf-wrap {
+  border: 0;
+  background: transparent;
+}
+
+/* 首页是合集与散片混排，两种卡片必须同比例，否则网格会错位 */
+.jf-card-group .jf-thumb {
+  aspect-ratio: 800 / 538;
+}
+.jf-card-group .jf-title {
+  font-size: 0.82rem;
+  line-height: 1.25;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.jf-wrap .jf-noimg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--jf-dim);
+}
+
+.jf-wrap .jf-dur,
+.jf-wrap .jf-rate {
+  position: absolute;
+  bottom: 4px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+}
+
+.jf-wrap .jf-dur {
+  right: 4px;
+}
+
+.jf-wrap .jf-rate {
+  left: 4px;
+  color: #ffca28;
+}
+
+.jf-wrap .jf-meta {
+  padding: 5px 1px 0 1px;
+}
+
+.jf-wrap .jf-title {
+  font-size: 0.86rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.jf-wrap .jf-sub {
+  font-size: 0.76rem;
+  color: var(--jf-dim);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jf-wrap .jf-loadmore {
+  text-align: center;
+  padding: 12px 0 6px 0;
+}
+
+.jf-wrap .jf-more-btn {
+  background: var(--jf-chip-bg);
+  color: inherit;
+  border: 1px solid var(--jf-line);
+  border-radius: 4px;
+  padding: 4px 18px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+/* 选中 facet 后接管列表内容，隐藏 Stash 原生的工具条/网格/分页（保留侧边栏开关） */
+.jf-active > *:not(.jf-wrap):not(.sidebar-toggle-button-container) {
+  display: none !important;
+}
+
+.jf-active > .jf-wrap {
+  display: block !important;
+}
+
+@media (max-width: 720px) {
+  .jf-wrap .jf-label {
+    flex-basis: 48px;
+    font-size: 0.84rem;
+  }
+  .jf-wrap .jf-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}
+/* ---------------------------------------------------------------- 升级自检 */
+.jf-check {
+  position: fixed;
+  top: 64px;
+  right: 16px;
+  z-index: 9999;
+  width: min(520px, 92vw);
+  max-height: 70vh;
+  overflow: auto;
+  background: #23262d;
+  color: #e6e6e6;
+  border: 1px solid #3a3f49;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .55);
+  padding: 10px 14px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.jf-check-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #3a3f49;
+}
+
+.jf-check-x,
+.jf-tip-x,
+.jf-tip-btn {
+  background: #3a3f49;
+  color: #e6e6e6;
+  border: 0;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.jf-tip-btn {
+  background: #2b6fd6;
+  margin-left: 6px;
+}
+
+.jf-check-sum {
+  margin: 8px 0 4px;
+  color: #9aa4b2;
+}
+
+.jf-check ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jf-check li {
+  padding: 2px 0;
+}
+
+.jf-check li.ok span {
+  color: #46c07a;
+}
+
+.jf-check li.bad span {
+  color: #e05561;
+}
+
+.jf-check li.na span {
+  color: #6b7480;
+}
+
+.jf-check li.na em {
+  color: #6b7480;
+}
+
+.jf-check li em {
+  display: block;
+  color: #9aa4b2;
+  font-style: normal;
+  font-size: 12px;
+  padding-left: 18px;
+}
+
+.jf-check-foot {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #3a3f49;
+  color: #9aa4b2;
+  font-size: 12px;
+}
+
+.jf-tip {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 9998;
+  background: #23262d;
+  color: #e6e6e6;
+  border: 1px solid #3a3f49;
+  border-left: 3px solid #2b6fd6;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+  padding: 8px 12px;
+  font-size: 13px;
+}
