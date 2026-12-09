@@ -1,0 +1,43 @@
+name: Tag Facets
+description: 多行层级标签筛选条：把有子标签的顶层标签各变成一行 facet，支持多选、并集/补集、搜索与排序
+version: 0.2.0
+
+settings:
+  c_rows:
+    displayName: 行的顺序与显示名
+    type: STRING
+    description: "用分号分隔。每项写成「父标签名」或「父标签名:显示名」。例如：分类:分類;风格:風格。没列出的父标签会按名字排在最后。留空则全部按名字排序"
+  c_union:
+    displayName: 默认用并集
+    type: BOOLEAN
+    description: "false = 交集：选中的标签必须同时具备（默认）；true = 并集：命中任意一个即可。页面上可随时勾选切换"
+  c_excludeParents:
+    displayName: 排除的父标签
+    type: STRING
+    description: "逗号分隔的父标签名，这些不会生成 facet 行。例如：系列,来源"
+  c_maxChips:
+    displayName: 每行最多显示
+    type: NUMBER
+    description: "超出的折叠到「更多 +N」，默认 14"
+  c_pageSize:
+    displayName: 每页数量
+    type: NUMBER
+    description: "结果墙每批加载多少条，默认 36"
+  c_descendants:
+    displayName: 选父标签包含子标签
+    type: BOOLEAN
+    description: "true = 选中父标签时，挂了它任一子标签的条目也算命中（depth:-1）；false = 只匹配标签本身（depth:0）。默认 true"
+  c_rules:
+    displayName: 路径→标签规则
+    type: STRING
+    description: "用分号分隔，每条写成「路径片段=>标签名」。片段是普通子串（不区分大小写，匹配完整路径），写成 /正则/ 则按正则匹配；标签名后面加 @父标签 可把新建的标签挂到该父标签下。例如：1_movies=>电影@分类;3_clips=>短片@分类"
+  c_autoTag:
+    displayName: 打开页面时自动补标签
+    type: BOOLEAN
+    description: "true = 每次打开首页/列表页（十分钟内只跑一次）按规则自动补齐标签；false = 只在你点「补标签」按钮时跑。默认 false"
+
+ui:
+  javascript:
+    - TagFacets.js
+  css:
+    - TagFacets.css

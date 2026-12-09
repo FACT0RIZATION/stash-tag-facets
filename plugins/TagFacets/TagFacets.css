@@ -1,4 +1,4 @@
-/* JavdbFacets — facet 面板样式。颜色跟随 Stash 的明暗主题。 */
+/* TagFacets — facet 面板样式。颜色跟随 Stash 的明暗主题。 */
 .jf-wrap {
   --jf-chip-bg: rgba(128, 128, 128, 0.14);
   --jf-chip-bg-hover: rgba(128, 128, 128, 0.26);

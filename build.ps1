@@ -11,11 +11,11 @@
       3. 按 Stash 官方 index.yml 格式重算 sha256、日期、版本
 #>
 param(
-  [string]$From = "D:\6_Utility\Stash\plugins\JavdbFacets"
+  [string]$From = "D:\6_Utility\Stash\plugins\TagFacets"
 )
 
 $ErrorActionPreference = "Stop"
-$id  = "JavdbFacets"
+$id  = "TagFacets"
 $Out = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
 
 if (-not (Test-Path (Join-Path $From "$id.yml"))) {

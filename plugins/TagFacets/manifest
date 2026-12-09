@@ -1,0 +1,11 @@
+id: TagFacets
+name: Tag Facets
+metadata:
+  description: Hierarchical tag facet rows for the scenes page, plus a combined groups-and-scenes home grid
+version: 0.2.0
+date: "2026-12-09 08:20:00"
+requires: []
+files:
+- TagFacets.js
+- TagFacets.css
+- TagFacets.yml

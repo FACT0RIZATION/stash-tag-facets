@@ -1,5 +1,5 @@
 /*
- * JavdbFacets — 把 Stash 的场景筛选做成 JavDB 的「類別」facet 面板。
+ * TagFacets — 把 Stash 的筛选做成多行层级标签 facet 面板。
  * 规则：所有「没有父标签、且有子标签」的标签自动成为一行 facet；子标签即选项。
  * 多选默认 OR，可切 AND；结果区为插件自绘封面墙（Stash 0.32 前端不支持 URL 驱动筛选）。
  */
@@ -8,7 +8,7 @@
   if (window.__jfBooted) return;
   window.__jfBooted = true;
 
-  var PLUGIN_ID = "JavdbFacets";
+  var PLUGIN_ID = "TagFacets";
   var CFG = { union: false, excludeParents: "", maxChips: 14, pageSize: 36, rows: "", descendants: true, rules: "", autoTag: false };
 
   /* 调试标记：挂在 <html> 上，方便排查"脚本到底跑没跑/挂没挂上" */
@@ -210,7 +210,7 @@
 
   /* Stash 的 scene_filter.tags 只接受一个 HierarchicalMultiCriterionInput（不接受数组），
      所以所有选中标签合成一个条件：默认交集 = INCLUDES_ALL（全都要有），勾「并集」时 = INCLUDES（有任意一个）。
-     每行只选一个时，INCLUDES_ALL 正好等价于 JavDB「行与行 AND」的语义。 */
+     每行只选一个时，INCLUDES_ALL 正好等价于「行与行 AND」的语义。 */
   /* 交集 / 并集 / 补集（排除）三档，都靠同一个 tags 条件表达：
      - 默认（交集）：INCLUDES_ALL，选中的标签必须同时具备
      - 并集：INCLUDES，命中任意一个
@@ -539,7 +539,7 @@
     /* 后端 panic 会以 "Internal system error. Error <...>" 的形式返回，那不是插件能修的，
        但要让人一眼看懂：这是 Stash 后端在报错，并且给出下一步怎么做。 */
     var isBackendPanic = /Internal system error|index out of range|runtime error/i.test(msg);
-    console.error("[JavdbFacets] 查询失败", msg, { mode: S.mode, sort: S.sort, union: S.union, exclude: S.exclude, q: S.q, tags: Array.from(S.selected) });
+    console.error("[TagFacets] 查询失败", msg, { mode: S.mode, sort: S.sort, union: S.union, exclude: S.exclude, q: S.q, tags: Array.from(S.selected) });
     if (S.el.results) {
       S.el.results.innerHTML = '<div class="jf-empty jf-err">' + (isBackendPanic
         ? "Stash 后端报了内部错误（不是这条筛选写错）：<br><code>" + esc(msg) + "</code><br>" +
@@ -824,7 +824,7 @@
          提示一句就够——首页 /jfhome 是插件自留地，不受这里影响。 */
       if (S.mode === "scenes" && !mount.warned) {
         mount.warned = true;
-        console.warn("[JavdbFacets] 短片页的容器 .filtered-list-toolbar 没找到，筛选条未注入。" +
+        console.warn("[TagFacets] 短片页的容器 .filtered-list-toolbar 没找到，筛选条未注入。" +
           "首页 /jfhome 仍可正常使用；如需修复请打开 /jfhome?jf_check=1 查看断点。");
       }
       return;
@@ -1004,7 +1004,7 @@
             runAutoTag(false);
           }
         }
-      }).catch(function (e) { dbg("err", String(e && e.message || e)); console.warn("[JavdbFacets]", e); });
+      }).catch(function (e) { dbg("err", String(e && e.message || e)); console.warn("[TagFacets]", e); });
       return;
     }
     if (switched) {
@@ -1070,7 +1070,7 @@
       var all = rows.concat(extra || []);
       var bad = all.filter(function (r) { return r[1] === false; }).length;
       panel.innerHTML =
-        '<div class="jf-check-head"><b>JavdbFacets 兼容自检</b>' +
+        '<div class="jf-check-head"><b>Tag Facets 兼容自检</b>' +
         '<button type="button" class="jf-check-x">关闭</button></div>' +
         '<div class="jf-check-sum">' + (bad ? bad + " 项没通过" : "可用依赖全部正常") + "</div>" +
         "<ul>" + all.map(function (r) {
@@ -1135,7 +1135,7 @@
     var RouteComp = function () {
       return R.createElement("div", { className: "jf-home-root" });
     };
-    try { PA.register.route(HOME_PATH, RouteComp); } catch (e) { console.warn("[JavdbFacets] route", e); }
+    try { PA.register.route(HOME_PATH, RouteComp); } catch (e) { console.warn("[TagFacets] route", e); }
 
     try {
       var Bootstrap = libs.Bootstrap, RRD = libs.ReactRouterDOM, RFA = libs.ReactFontAwesome;
@@ -1160,7 +1160,7 @@
         return R.createElement(Nav, null, [navItem].concat(kids));
       });
       PA.__jfUiRegistered = true;
-    } catch (e) { console.warn("[JavdbFacets] nav", e); }
+    } catch (e) { console.warn("[TagFacets] nav", e); }
   }
 
   function fasFallback(FAS) {
