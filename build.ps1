@@ -1,9 +1,9 @@
 <#
-    build.ps1 —— 重新打包 JavdbFacets 插件，并生成 Stash 插件源用的 index.yml
+    build.ps1 —— 重新打包 TagFacets 插件，并生成 Stash 插件源用的 index.yml
 
     用法（在仓库根目录）：
         .\build.ps1                      # 从 Stash 的 plugins 目录拷贝并打包
-        .\build.ps1 -From "D:\某处\JavdbFacets"
+        .\build.ps1 -From "D:\某处\TagFacets"
 
     做的事：
       1. 把 -From 目录的插件文件复制到 plugins\<id>\
